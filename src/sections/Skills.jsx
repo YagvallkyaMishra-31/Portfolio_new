@@ -131,9 +131,6 @@ function SkillNode({ skill, color, index, isClusterHovered }) {
             transition={{ duration: 0.2 }}
           >
             <span className="text-sm font-bold" style={{ color }}>{skill.name}</span>
-            <span className="text-xs ml-2 font-medium" style={{ color: 'var(--text-secondary)' }}>
-              {skill.level}%
-            </span>
           </motion.div>
         )}
       </AnimatePresence>

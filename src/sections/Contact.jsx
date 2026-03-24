@@ -15,15 +15,15 @@ const socials = [
   {
     name: 'LinkedIn',
     icon: FaLinkedinIn,
-    href: 'https://linkedin.com/in/yagvallkya',
-    subtitle: '@yagvallkya',
+    href: 'https://www.linkedin.com/in/yagvallkyamishra',
+    subtitle: '@yagvallkyamishra',
     color: '#0077b5',
   },
   {
     name: 'GitHub',
     icon: FaGithub,
-    href: 'https://github.com/yagvallkya',
-    subtitle: '@yagvallkya',
+    href: 'https://github.com/YagvallkyaMishra-31',
+    subtitle: '@YagvallkyaMishra-31',
     color: '#8b5cf6',
   },
   {

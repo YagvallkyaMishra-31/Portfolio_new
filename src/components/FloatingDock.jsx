@@ -10,6 +10,7 @@ import {
   HiEnvelope,
   HiSun,
   HiMoon,
+  HiArrowDownTray,
 } from 'react-icons/hi2';
 import { useTheme } from '../context/ThemeContext';
 
@@ -125,6 +126,47 @@ export default function FloatingDock() {
         className="w-[1px] h-5 mx-1 rounded-full"
         style={{ background: 'var(--glass-border)' }}
       />
+
+      {/* Download CV */}
+      <motion.a
+        href="/assets/YASH_CV.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        download
+        className="relative flex items-center justify-center w-11 h-11 rounded-xl"
+        style={{ color: 'var(--text-secondary)' }}
+        whileHover={{ scale: 1.15 }}
+        whileTap={{ scale: 0.92 }}
+        transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+        onMouseEnter={() => setHovered('cv')}
+        onMouseLeave={() => setHovered(null)}
+      >
+        <HiArrowDownTray className="w-5 h-5 relative z-10" />
+
+        {hovered === 'cv' && (
+          <motion.div
+            className="absolute inset-0 rounded-xl"
+            style={{ background: 'rgba(0, 212, 255, 0.08)' }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+          />
+        )}
+
+        <AnimatePresence>
+          {hovered === 'cv' && (
+            <motion.span
+              className="absolute -top-10 text-[11px] font-medium px-2.5 py-1 rounded-lg glass whitespace-nowrap"
+              style={{ color: 'var(--text-primary)' }}
+              initial={{ opacity: 0, y: 4, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 4, scale: 0.9 }}
+              transition={{ duration: 0.15 }}
+            >
+              Download CV
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </motion.a>
 
       {/* Theme toggle */}
       <motion.button

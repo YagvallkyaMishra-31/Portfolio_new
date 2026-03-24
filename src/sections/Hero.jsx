@@ -1,8 +1,29 @@
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
-import { HiArrowDown } from 'react-icons/hi2';
+import { HiArrowDown, HiArrowDownTray } from 'react-icons/hi2';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
+
+const heroSocials = [
+  {
+    name: 'GitHub',
+    icon: FaGithub,
+    href: 'https://github.com/YagvallkyaMishra-31',
+    tooltip: 'View GitHub',
+    color: '#8b5cf6',
+  },
+  {
+    name: 'LinkedIn',
+    icon: FaLinkedinIn,
+    href: 'https://www.linkedin.com/in/yagvallkyamishra',
+    tooltip: 'View LinkedIn',
+    color: '#0077b5',
+  },
+];
 
 export default function Hero() {
+  const [hoveredSocial, setHoveredSocial] = useState(null);
+
   return (
     <section
       id="hero"
@@ -106,7 +127,7 @@ export default function Hero() {
           />
         </motion.div>
 
-        {/* CTA */}
+        {/* CTA Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -136,6 +157,31 @@ export default function Hero() {
             />
           </motion.button>
 
+          {/* Download CV Button */}
+          <motion.a
+            href="/assets/YASH_CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            download
+            className="group px-8 py-4 rounded-2xl font-medium flex items-center gap-2.5 cursor-pointer"
+            style={{
+              background: 'var(--glass-bg)',
+              backdropFilter: 'blur(20px)',
+              WebkitBackdropFilter: 'blur(20px)',
+              border: '1px solid rgba(0, 212, 255, 0.15)',
+              color: 'var(--text-primary)',
+              boxShadow: '0 0 20px rgba(0, 212, 255, 0.06)',
+            }}
+            whileHover={{
+              scale: 1.05,
+              boxShadow: '0 0 30px rgba(0, 212, 255, 0.18), 0 0 60px rgba(168, 85, 247, 0.08)',
+            }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <HiArrowDownTray className="w-5 h-5 transition-transform group-hover:translate-y-0.5" style={{ color: 'var(--neon-blue)' }} />
+            <span>Download CV</span>
+          </motion.a>
+
           <motion.button
             className="px-8 py-4 rounded-2xl font-medium glass glow-hover"
             style={{ color: 'var(--text-primary)' }}
@@ -149,6 +195,58 @@ export default function Hero() {
           >
             Get In Touch
           </motion.button>
+        </motion.div>
+
+        {/* Social Icons */}
+        <motion.div
+          className="flex items-center justify-center gap-5 mt-8"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 5.2, duration: 0.5 }}
+        >
+          {heroSocials.map((social) => {
+            const Icon = social.icon;
+            const isHovered = hoveredSocial === social.name;
+            return (
+              <motion.a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative flex items-center justify-center w-11 h-11 rounded-xl cursor-pointer"
+                style={{
+                  background: `${social.color}12`,
+                  border: `1px solid ${social.color}25`,
+                  transition: 'box-shadow 0.35s ease',
+                }}
+                whileHover={{
+                  scale: 1.15,
+                  boxShadow: `0 0 20px ${social.color}30, 0 0 40px ${social.color}10`,
+                }}
+                whileTap={{ scale: 0.92 }}
+                onMouseEnter={() => setHoveredSocial(social.name)}
+                onMouseLeave={() => setHoveredSocial(null)}
+              >
+                <Icon className="w-5 h-5" style={{ color: social.color }} />
+
+                {/* Tooltip */}
+                <AnimatePresence>
+                  {isHovered && (
+                    <motion.span
+                      className="absolute -top-10 text-[11px] font-medium px-2.5 py-1 rounded-lg glass whitespace-nowrap pointer-events-none"
+                      style={{ color: 'var(--text-primary)' }}
+                      initial={{ opacity: 0, y: 4, scale: 0.9 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 4, scale: 0.9 }}
+                      transition={{ duration: 0.15 }}
+                    >
+                      {social.tooltip}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.a>
+            );
+          })}
         </motion.div>
       </div>
 
