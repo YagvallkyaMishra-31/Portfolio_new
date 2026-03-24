@@ -35,19 +35,52 @@ const socials = [
   },
 ];
 
+// ⚠️ Replace with your Web3Forms access key (get it at https://web3forms.com)
+const WEB3FORMS_KEY = '4cf66efe-f272-4268-99c5-29643cca8ef1';
+
 export default function Contact() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(null);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [copied, setCopied] = useState(false);
   const [focusedField, setFocusedField] = useState(null);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
-    setFormData({ name: '', email: '', message: '' });
+    setSending(true);
+    setError(null);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          subject: `Portfolio Contact: ${formData.name}`,
+          from_name: 'Portfolio Contact Form',
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setSubmitted(true);
+        setFormData({ name: '', email: '', message: '' });
+        setTimeout(() => setSubmitted(false), 4000);
+      } else {
+        setError('Failed to send. Please try again or email me directly.');
+      }
+    } catch {
+      setError('Network error. Please try again or email me directly.');
+    } finally {
+      setSending(false);
+    }
   };
 
   const copyEmail = async () => {
@@ -211,16 +244,45 @@ export default function Contact() {
 
           <motion.button
             type="submit"
-            className="w-full py-3.5 rounded-xl font-semibold text-white flex items-center justify-center gap-2 relative overflow-hidden group"
+            disabled={sending}
+            className="w-full py-3.5 rounded-xl font-semibold text-white flex items-center justify-center gap-2 relative overflow-hidden group disabled:opacity-60 disabled:cursor-not-allowed"
             style={{
               background: 'linear-gradient(135deg, #00d4ff, #a855f7)',
             }}
-            whileHover={{ scale: 1.01, boxShadow: '0 0 25px rgba(0,212,255,0.25)' }}
-            whileTap={{ scale: 0.98 }}
+            whileHover={sending ? {} : { scale: 1.01, boxShadow: '0 0 25px rgba(0,212,255,0.25)' }}
+            whileTap={sending ? {} : { scale: 0.98 }}
           >
-            <HiPaperAirplane className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            Send Message
+            {sending ? (
+              <>
+                <motion.div
+                  className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
+                />
+                Sending...
+              </>
+            ) : (
+              <>
+                <HiPaperAirplane className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                Send Message
+              </>
+            )}
           </motion.button>
+
+          {/* Error message */}
+          <AnimatePresence>
+            {error && (
+              <motion.p
+                className="text-sm text-center"
+                style={{ color: '#f87171' }}
+                initial={{ opacity: 0, y: -5 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+              >
+                {error}
+              </motion.p>
+            )}
+          </AnimatePresence>
         </motion.form>
 
         {/* Right column: Socials + Email copy */}
