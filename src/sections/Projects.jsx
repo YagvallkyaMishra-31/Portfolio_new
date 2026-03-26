@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, AnimatePresence } from 'framer-motion';
 import {
   HiSparkles,
   HiChartBar,
@@ -14,16 +14,10 @@ function HireFlowProject() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
-  const metrics = [
-    { label: 'ATS Score Accuracy', value: '94%', icon: HiChartBar },
-    { label: 'Resume Analysis Time', value: '<3s', icon: HiCpuChip },
-    { label: 'User Satisfaction', value: '4.8/5', icon: HiUsers },
-  ];
-
   return (
     <motion.div
       ref={ref}
-      className="relative mb-32"
+      className="relative mb-32 w-full"
       initial={{ opacity: 0 }}
       animate={isInView ? { opacity: 1 } : {}}
       transition={{ duration: 0.8 }}
@@ -35,18 +29,22 @@ function HireFlowProject() {
         animate={isInView ? { opacity: 1, x: 0 } : {}}
         transition={{ delay: 0.2 }}
       >
-        <HiSparkles className="w-5 h-5" style={{ color: 'var(--neon-blue)' }} />
+        <div className="relative flex h-3 w-3 items-center justify-center">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ backgroundColor: 'var(--neon-blue)' }}></span>
+          <span className="relative inline-flex rounded-full h-2 w-2" style={{ backgroundColor: 'var(--neon-blue)' }}></span>
+        </div>
         <span
           className="text-sm font-semibold tracking-[0.2em] uppercase"
           style={{ color: 'var(--neon-blue)' }}
         >
-          Featured Project
+          Live Project Snapshot
         </span>
       </motion.div>
 
-      <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         {/* Left: Info */}
         <motion.div
+          className="lg:col-span-4 lg:col-start-1 xl:col-span-4"
           initial={{ opacity: 0, x: -40 }}
           animate={isInView ? { opacity: 1, x: 0 } : {}}
           transition={{ delay: 0.3, duration: 0.6 }}
@@ -55,10 +53,15 @@ function HireFlowProject() {
             <span className="neon-text">HireFlow</span>
           </h3>
           <p
-            className="text-lg mb-6 font-light"
+            className="text-lg mb-4 font-light"
             style={{ color: 'var(--text-secondary)' }}
           >
             AI-Powered Recruitment Platform
+          </p>
+
+          <p className="text-sm font-medium mb-8 flex items-center gap-2" style={{ color: 'var(--neon-purple)' }}>
+             <HiSparkles className="w-4 h-4" />
+             Production-ready recruitment engine
           </p>
 
           {/* Problem / Solution / Impact */}
@@ -66,30 +69,40 @@ function HireFlowProject() {
             {[
               {
                 tag: 'Problem',
-                text: 'Traditional hiring is slow, biased, and lacks intelligent resume screening — leaving both recruiters and candidates frustrated.',
+                icon: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>,
+                text: 'Traditional hiring is slow, biased, and lacks intelligent resume screening.',
+                color: '#ef4444'
               },
               {
                 tag: 'Solution',
-                text: 'AI-driven resume analysis engine with ATS scoring, skill matching, and intelligent candidate ranking powered by NLP models.',
+                icon: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>,
+                text: 'AI-driven resume analysis with ATS scoring and intelligent candidate ranking.',
+                color: '#eab308'
               },
               {
                 tag: 'Impact',
-                text: 'Reduced screening time by 70%, improved candidate-job fit accuracy, and created a fair, data-driven evaluation pipeline.',
+                icon: <HiChartBar className="w-5 h-5" />,
+                text: 'Reduced screening time by 70%, improved candidate-job fit accuracy.',
+                color: '#22c55e'
               },
             ].map((item, i) => (
               <motion.div
                 key={item.tag}
-                className="glass rounded-xl p-4"
+                className="glass rounded-xl p-4 border-l-2"
+                style={{ borderLeftColor: item.color }}
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.5 + i * 0.15 }}
               >
-                <span
-                  className="text-xs font-bold tracking-widest uppercase mb-1 block"
-                  style={{ color: 'var(--neon-blue)' }}
-                >
-                  {item.tag}
-                </span>
+                <div className="flex items-center gap-2 mb-2">
+                  <span style={{ color: item.color }}>{item.icon}</span>
+                  <span
+                    className="text-xs font-bold tracking-[0.1em] uppercase"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    {item.tag}
+                  </span>
+                </div>
                 <p
                   className="text-sm leading-relaxed"
                   style={{ color: 'var(--text-secondary)' }}
@@ -102,7 +115,7 @@ function HireFlowProject() {
 
           {/* Tech tags */}
           <div className="flex flex-wrap gap-2">
-            {['React.js', 'Node.js', 'Python', 'NLP', 'MongoDB', 'Express.js'].map(
+            {['React.js', 'Node.js', 'Python', 'NLP', 'MongoDB'].map(
               (tech) => (
                 <span
                   key={tech}
@@ -116,117 +129,88 @@ function HireFlowProject() {
           </div>
         </motion.div>
 
-        {/* Right: Dashboard mock */}
+        {/* Right: Browser Mockup Preview */}
         <motion.div
-          className="relative"
+          className="relative lg:col-span-8 lg:col-start-5 xl:col-span-8 w-full group cursor-pointer mt-8 lg:mt-0"
           initial={{ opacity: 0, x: 40 }}
           animate={isInView ? { opacity: 1, x: 0 } : {}}
           transition={{ delay: 0.5, duration: 0.7 }}
+          whileHover={{ scale: 1.015 }}
+          onClick={() => window.open('https://hireflow-1-fjew.onrender.com', '_blank')}
         >
-          <div className="glass-strong rounded-2xl p-6 overflow-hidden">
-            {/* Mock top bar */}
-            <div className="flex items-center gap-2 mb-6">
-              <div className="w-3 h-3 rounded-full bg-red-500/80" />
-              <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-              <div className="w-3 h-3 rounded-full bg-green-500/80" />
-              <span
-                className="ml-4 text-xs font-medium"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                HireFlow Dashboard
-              </span>
-            </div>
-
-            {/* Metrics row */}
-            <div className="grid grid-cols-3 gap-3 mb-6">
-              {metrics.map((m, i) => {
-                const Icon = m.icon;
-                return (
-                  <motion.div
-                    key={m.label}
-                    className="glass rounded-xl p-3 text-center"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ delay: 0.8 + i * 0.1 }}
-                  >
-                    <Icon
-                      className="w-5 h-5 mx-auto mb-1"
-                      style={{ color: 'var(--neon-blue)' }}
-                    />
-                    <div className="text-xl font-bold neon-text">
-                      {m.value}
-                    </div>
-                    <div
-                      className="text-[10px] mt-1"
-                      style={{ color: 'var(--text-secondary)' }}
-                    >
-                      {m.label}
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            {/* ATS Score bar */}
-            <div className="glass rounded-xl p-4">
-              <div className="flex justify-between mb-2">
-                <span
-                  className="text-xs font-semibold"
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  Resume ATS Score
-                </span>
-                <span
-                  className="text-xs font-bold"
-                  style={{ color: 'var(--neon-blue)' }}
-                >
-                  87/100
-                </span>
+          <div 
+            className="w-full glass-strong rounded-2xl overflow-hidden relative z-20 flex flex-col transition-all duration-300 bg-[#0f172a]"
+            style={{
+              border: '1px solid rgba(0, 212, 255, 0.2)',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(168, 85, 247, 0.05)',
+            }}
+          >
+            {/* Browser-like top bar */}
+            <div 
+               className="flex items-center px-4 py-3 shrink-0"
+               style={{
+                 background: 'linear-gradient(to bottom, rgba(30,41,59,0.95), rgba(15,23,42,0.95))',
+                 borderBottom: '1px solid rgba(255,255,255,0.05)'
+               }}
+            >
+              <div className="flex items-center gap-2 w-1/4">
+                <div className="w-3 h-3 rounded-full bg-[#ff5f56] shadow-[0_0_10px_rgba(255,95,86,0.3)]" />
+                <div className="w-3 h-3 rounded-full bg-[#ffbd2e] shadow-[0_0_10px_rgba(255,189,46,0.3)]" />
+                <div className="w-3 h-3 rounded-full bg-[#27c93f] shadow-[0_0_10px_rgba(39,201,63,0.3)]" />
               </div>
-              <div
-                className="h-2 rounded-full overflow-hidden"
-                style={{ background: 'rgba(0,212,255,0.1)' }}
-              >
-                <motion.div
-                  className="h-full rounded-full"
-                  style={{
-                    background:
-                      'linear-gradient(90deg, #00d4ff, #a855f7)',
-                  }}
-                  initial={{ width: 0 }}
-                  animate={isInView ? { width: '87%' } : {}}
-                  transition={{ delay: 1.2, duration: 1, ease: 'easeOut' }}
-                />
+              
+              <div className="flex-1 flex justify-center">
+                <div className="flex items-center justify-center gap-2 bg-black/40 px-4 py-1.5 rounded-md border border-white/5 w-full max-w-sm">
+                  <svg className="w-3 h-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+                  </svg>
+                  <span className="text-xs font-medium text-gray-300 tracking-wide truncate">
+                    hireflow-1-fjew.onrender.com
+                  </span>
+                </div>
               </div>
-
-              {/* Skill match tags */}
-              <div className="flex flex-wrap gap-1.5 mt-3">
-                {['Python ✓', 'React ✓', 'ML ✓', 'SQL ✓', 'Docker ✗'].map(
-                  (s) => (
-                    <span
-                      key={s}
-                      className="text-[10px] px-2 py-0.5 rounded-full"
-                      style={{
-                        background: s.includes('✓')
-                          ? 'rgba(0,212,255,0.15)'
-                          : 'rgba(239,68,68,0.15)',
-                        color: s.includes('✓') ? '#00d4ff' : '#ef4444',
-                      }}
-                    >
-                      {s}
-                    </span>
-                  )
-                )}
+              
+              <div className="w-1/4 flex justify-end">
+                <div className="p-1 rounded-md opacity-50 group-hover:opacity-100 transition-opacity bg-white/5 hover:bg-white/10">
+                   <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                   </svg>
+                </div>
+              </div>
+            </div>
+            
+            {/* Project Preview Image/Video */}
+            <div className="relative w-full overflow-hidden aspect-[16/10] bg-black/50">
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#00d4ff]/10 to-[#a855f7]/10 z-0"/>
+              
+              <img
+                src="/assets/hireflow-preview.webp"
+                alt="HireFlow Application Preview"
+                className="w-full h-full object-cover object-top relative z-10 opacity-90 group-hover:opacity-100 transition-all duration-700 group-hover:scale-[1.03]"
+                loading="lazy"
+                onError={(e) => {
+                  e.target.src = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"; 
+                }}
+              />
+              
+              {/* Overlay with CTA */}
+              <div className="absolute inset-0 z-20 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
+                <div className="px-6 py-3 rounded-full bg-black/60 border border-white/20 flex items-center gap-3 backdrop-blur-md transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-[0_0_30px_rgba(0,212,255,0.3)]">
+                  <span className="text-sm font-semibold text-white tracking-widest uppercase">Launch Live APP</span>
+                  <svg className="w-5 h-5 text-[#00d4ff]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Glow effect behind dashboard */}
+          {/* Glow effect dynamically increasing on hover */}
           <div
-            className="absolute -inset-4 -z-10 rounded-3xl opacity-30 blur-3xl"
+            className="absolute -inset-4 -z-10 rounded-3xl opacity-30 blur-2xl group-hover:opacity-60 group-hover:blur-3xl transition-all duration-500 pointer-events-none"
             style={{
               background:
-                'linear-gradient(135deg, rgba(0,212,255,0.2), rgba(168,85,247,0.2))',
+                'radial-gradient(circle at 50% 50%, rgba(0,212,255,0.5), rgba(168,85,247,0.5))',
             }}
           />
         </motion.div>
@@ -234,7 +218,6 @@ function HireFlowProject() {
     </motion.div>
   );
 }
-
 /* ─── Chatbot Project ─── */
 function ChatbotProject() {
   const ref = useRef(null);
